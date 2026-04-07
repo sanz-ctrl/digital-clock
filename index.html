@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldClock · Live Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+  <header>
+    <div class="logo">World<span>Clock</span></div>
+    <div class="header-right">
+      <div class="utc-pill" id="utc-now">UTC 00:00:00</div>
+      <div class="live-pill"><div class="live-dot"></div>Real Time</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══ GLOBE ═══ -->
+    <div class="globe-panel">
+      <div class="globe-wrap">
+        <div class="globe-ring"></div>
+        <div class="globe-glow-outer"></div>
+        <div id="globe-canvas-wrap"></div>
+      </div>
+      <div class="country-badge" id="country-badge">
+        <span class="badge-flag" id="badge-flag">🇮🇩</span>
+        <div class="badge-text">
+          <div class="badge-name" id="badge-name">Indonesia</div>
+          <div class="badge-city" id="badge-city">Jakarta · UTC+7</div>
+        </div>
+      </div>
+      <div class="coord-display" id="coord-display">6.2°S · 106.8°E</div>
+    </div>
+
+    <!-- ═══ CLOCK ═══ -->
+    <div class="clock-panel">
+
+      <div class="selector-block">
+        <div class="selector-label">Select Country / City</div>
+        <div class="select-wrap">
+          <select class="country-select" id="country-select"></select>
+          <div class="sel-arrow">▾</div>
+        </div>
+      </div>
+
+      <div class="clock-card">
+        <div class="time-main" id="time-main">00:00</div>
+        <div class="time-sec">: <span id="time-sec">00</span> <span class="ampm-badge" id="ampm">AM</span></div>
+        <div class="clock-date" id="clock-date">Loading…</div>
+        <div><div class="clock-tz"><div class="tz-dot"></div><span id="tz-label">Syncing…</span></div></div>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-text">World References</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="mini-grid" id="mini-grid"></div>
+
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
